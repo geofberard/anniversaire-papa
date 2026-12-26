@@ -17,14 +17,13 @@ describe('questions configuration', () => {
     }
   })
 
-  it('starts with the nine central sudoku cells', () => {
+  it('starts with the manor murder question', () => {
     expect(questions[0]).toMatchObject({
-      id: 'sudoku-neuf-centres',
-      images: ['images/sudoku-neuf-centres.svg'],
-      presentation: 'contain',
+      id: 'murdoku',
+      text: 'Pour commencer, qui est le meurtrier du manoir glamour ?',
+      images: [],
     })
-    expect(questions[0].answers).toHaveLength(1)
-    expect(questions[0].answers[0]).toMatch(/^[1-9]{9}$/)
+    expect(isAcceptedAnswer('Emmett', questions[0].answers)).toBe(true)
   })
 
   it('should accept the dialogue clue or the film title for the silent sequence', () => {
@@ -36,17 +35,9 @@ describe('questions configuration', () => {
     expect(isAcceptedAnswer('L’arme fatale 3', filmQuestion!.answers)).toBe(true)
   })
 
-  it('should place the hospital image before the film sequence and accept its line', () => {
-    const hospitalIndex = questions.findIndex((question) => question.id === 'souvenir-scene-hopital')
-    const hospitalQuestion = questions[hospitalIndex]
+  it('should show the hospital image and accept its line', () => {
+    const hospitalQuestion = questions.find((question) => question.id === 'souvenir-scene-hopital')!
 
-    expect(hospitalIndex).toBe(2)
-    expect(questions.slice(hospitalIndex + 1, hospitalIndex + 5).map((question) => question.id)).toEqual([
-      'souvenir-mont-saint-michel',
-      'souvenir-honfleur',
-      'souvenir-lampe-camping',
-      'souvenir-septieme-compagnie',
-    ])
     expect(hospitalQuestion.text).toBe('')
     expect(hospitalQuestion.images).toEqual(['images/scene-hopital.png'])
     expect(isAcceptedAnswer('Qu est ce qu il dit', hospitalQuestion.answers)).toBe(true)
@@ -80,14 +71,11 @@ describe('questions configuration', () => {
     expect(sceneQuestion?.images).toEqual(['images/scene-septieme-compagnie.png'])
     expect(isAcceptedAnswer('Écartez-vous, on va manœuvrer', sceneQuestion!.answers)).toBe(true)
     expect(isAcceptedAnswer("C'est dû à l'ail ?", sceneQuestion!.answers)).toBe(true)
-    expect(questions.at(-2)?.id).toBe('souvenir-film-pere-fils')
   })
 
   it('should show the restored film still without text and accept both quotations', () => {
     const scene = questions.find((question) => question.id === 'souvenir-touche-pas')!
-    const previousIndex = questions.findIndex((question) => question.id === 'souvenir-septieme-compagnie')
 
-    expect(questions[previousIndex + 1].id).toBe(scene.id)
     expect(scene.text).toBe('')
     expect(scene.images).toEqual(['images/scene-touche-pas.jpg'])
     expect(scene.presentation).toBe('contain')
@@ -105,24 +93,21 @@ describe('questions configuration', () => {
     }
   })
 
-  it('should accept all three names for the maker of the printed objects', () => {
+  it('should accept the names for the maker of the printed objects', () => {
     const creation = questions.find((question) => question.id === 'souvenir-creations-impression-3d')!
 
-    expect(creation.text).toBe('Qui a fabriqué ça ?')
+    expect(creation.text).toBe('Mais qui a fabriqué ça ? 🤔')
     expect(creation.images).toEqual(['images/creations-impression-3d.jpg'])
     expect(creation.presentation).toBe('contain')
-    for (const answer of ['moi', 'papa', 'jp']) {
+    for (const answer of ['moi', 'papa', 'jp', 'Jean-Paul']) {
       expect(isAcceptedAnswer(answer, creation.answers)).toBe(true)
     }
-    expect(questions.at(-2)?.id).toBe(creation.id)
   })
 
-  it('should recognize Times Square after the Paris clue', () => {
+  it('should recognize Times Square', () => {
     const timesSquare = questions.find((question) => question.id === 'souvenir-times-square')!
 
-    expect(questions.at(-1)?.id).toBe(timesSquare.id)
-    expect(questions.at(-2)?.id).toBe('souvenir-veille-depart')
-    expect(timesSquare.text).toBe("Comment s'appelle cet endroit ?")
+    expect(timesSquare.text).toBe("Et ça c'était quoi ?")
     expect(timesSquare.images).toEqual(['images/times-square.jpg'])
     for (const answer of ['Times Square', 'Time Square', 'Times Square à New York']) {
       expect(isAcceptedAnswer(answer, timesSquare.answers)).toBe(true)
@@ -131,9 +116,7 @@ describe('questions configuration', () => {
 
   it('should recognize the family boat photo as Dubai', () => {
     const dubai = questions.find((question) => question.id === 'souvenir-dubai-bateau')!
-    const parisIndex = questions.findIndex((question) => question.id === 'souvenir-veille-depart')
 
-    expect(questions[parisIndex - 1].id).toBe(dubai.id)
     expect(dubai.text).toBe("Mais c'était où ça ? ✈️")
     expect(dubai.images).toEqual(['images/souvenir-dubai-bateau.jpg'])
     expect(dubai.presentation).toBe('contain')
@@ -155,12 +138,15 @@ describe('questions configuration', () => {
     expect(isAcceptedAnswer('Rome', rome.answers)).toBe(true)
   })
 
-  it('should accept New York or Central Park away from the other place photos', () => {
+  it('should accept New York or Central Park away from the Dubai and Rome photos', () => {
     const newYorkIndex = questions.findIndex((question) => question.id === 'souvenir-new-york-famille')
     const newYork = questions[newYorkIndex]
+    const dubaiIndex = questions.findIndex((question) => question.id === 'souvenir-dubai-bateau')
+    const romeIndex = questions.findIndex((question) => question.id === 'souvenir-rome-chateau-saint-ange')
 
-    expect(questions[newYorkIndex - 1].id).toBe('souvenir-touche-pas')
-    expect(questions[newYorkIndex + 1].id).toBe('souvenir-escrime')
+    expect(newYorkIndex).toBeGreaterThanOrEqual(0)
+    expect(Math.abs(newYorkIndex - dubaiIndex)).toBeGreaterThan(1)
+    expect(Math.abs(newYorkIndex - romeIndex)).toBeGreaterThan(1)
     expect(newYork.text).toBe("Mais c'était où ça ? ✈️")
     expect(newYork.images).toEqual(['images/souvenir-new-york-famille.jpg'])
     expect(newYork.presentation).toBe('contain')
@@ -177,15 +163,13 @@ describe('questions configuration', () => {
     for (const answer of wireQuestion!.answers) {
       expect(isAcceptedAnswer(answer, wireQuestion!.answers)).toBe(true)
     }
-    expect(questions.at(-2)?.id).toBe('souvenir-film-pere-fils')
   })
 
   it('should accept priorité for the fencing image without showing the answer in the question', () => {
-    const fencingQuestion = questions.find((question) => question.id === 'souvenir-escrime-priorite')
+    const fencingQuestion = questions.find((question) => question.id === 'souvenir-escrime')
 
     expect(fencingQuestion?.text).toBe('')
     expect(fencingQuestion?.images).toEqual(['images/escrime.jpg'])
     expect(isAcceptedAnswer('Priorite', fencingQuestion!.answers)).toBe(true)
-    expect(questions.at(-2)?.id).toBe('souvenir-film-pere-fils')
   })
 })

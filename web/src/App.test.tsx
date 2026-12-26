@@ -34,7 +34,7 @@ describe('App', () => {
 
     fireEvent.click(within(navigation).getByRole('button', { name: 'Question 1' }))
     expect(screen.getByText(questions[0].text)).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: 'Indice visuel 1 pour la question 1' })).toHaveAttribute('src', '/images/sudoku-neuf-centres.svg')
+    expect(screen.queryByRole('img', { name: 'Indice visuel 1 pour la question 1' })).not.toBeInTheDocument()
     expect(window.localStorage.getItem('anniversaire-papa-progress-v8')).toBe('0')
 
     fireEvent.click(within(navigation).getByRole('button', { name: 'Cadeaux' }))
