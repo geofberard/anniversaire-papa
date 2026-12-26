@@ -3,10 +3,11 @@ import { Box, Button, Chip, Container, CssBaseline, LinearProgress, Stack, Theme
 import { ArrowForwardRounded, AutoAwesomeRounded, RestartAltRounded } from '@mui/icons-material'
 import { QuestionStage } from './components/QuestionStage'
 import { GiftChoice } from './components/GiftChoice'
+import { DebugNavigation } from './components/DebugNavigation'
 import { questions } from './quiz/questions'
 import './styles.css'
 
-const progressKey = 'anniversaire-papa-progress-v1'
+const progressKey = 'anniversaire-papa-progress-v8'
 
 const theme = createTheme({
   palette: {
@@ -47,7 +48,7 @@ function App() {
     setStep(next)
     try {
       window.localStorage.setItem(progressKey, String(next))
-      if (next === -1) window.localStorage.removeItem('anniversaire-papa-choice-v1')
+      if (next === -1) window.localStorage.removeItem('anniversaire-papa-choice-v2')
     } catch { /* Storage can be disabled. */ }
   }
 
@@ -58,6 +59,7 @@ function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <Box className="site-shell">
+        {import.meta.env.DEV && <DebugNavigation currentStep={step} onNavigate={goTo} />}
         <Container maxWidth="md" sx={{ position: 'relative', zIndex: 1, py: { xs: 3, sm: 5 } }}>
           <Box component="header" className="site-header">
             <Stack direction="row" alignItems="center" spacing={1.5}>

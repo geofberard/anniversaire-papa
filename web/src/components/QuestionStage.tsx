@@ -31,16 +31,20 @@ export function QuestionStage({ question, number, onComplete }: Props) {
   return (
     <Card elevation={0} className="question-card" sx={{ mt: 4 }}>
       <CardContent sx={{ p: { xs: 3, sm: 5 }, '&:last-child': { pb: { xs: 3, sm: 5 } } }}>
-        <Typography color="secondary.main" fontWeight={800} letterSpacing=".15em" fontSize={12} sx={{ mb: 2 }}>
-          Enigme Nº {String(number).padStart(2, '0')}
-        </Typography>
-        <Typography component="h1" variant="h3" sx={{ fontSize: { xs: '2rem', sm: '2.7rem' }, lineHeight: 1.2, whiteSpace: 'pre-line', mb: question.images.length ? 4 : 5 }}>
-          {question.text}
-        </Typography>
+        {question.text && (
+          <>
+            <Typography color="secondary.main" fontWeight={800} letterSpacing=".15em" fontSize={12} sx={{ mb: 2 }}>
+              Enigme Nº {String(number).padStart(2, '0')}
+            </Typography>
+            <Typography component="h1" variant="h3" sx={{ fontSize: { xs: '2rem', sm: '2.7rem' }, lineHeight: 1.2, whiteSpace: 'pre-line', mb: question.images.length ? 4 : 5 }}>
+              {question.text}
+            </Typography>
+          </>
+        )}
         {question.images.length > 0 && (
-          <Box className="question-images" sx={{ mb: 4 }}>
+          <Box className={`question-images${question.presentation ? ` question-images-${question.presentation}` : ''}`} sx={{ mb: 4 }}>
             {question.images.map((image, index) => (
-              <Box component="img" src={`${import.meta.env.BASE_URL}${image.replace(/^\//, '')}`} alt={`Indice visuel ${index + 1} pour la question ${number}`} key={`${image}-${index}`} />
+              <Box component="img" src={image.startsWith('https://') ? image : `${import.meta.env.BASE_URL}${image.replace(/^\//, '')}`} alt={`Indice visuel ${index + 1} pour la question ${number}`} key={`${image}-${index}`} />
             ))}
           </Box>
         )}

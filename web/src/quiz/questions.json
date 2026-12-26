@@ -1,16 +1,54 @@
 {
   "questions": [
     {
-      "id": "exemple-capitale",
-      "text": "Quelle est la capitale de la France ?",
+      "id": "anniversaire-70-ans",
+      "text": "Quel âge fête-t-on aujourd’hui ?",
       "images": [],
-      "answers": ["Paris"]
+      "answers": ["70", "70 ans", "soixante-dix", "soixante-dix ans"]
     },
     {
-      "id": "exemple-calcul",
-      "text": "Combien font deux plus deux ?",
-      "images": [],
-      "answers": ["quatre", "4"]
+      "id": "souvenir-scene-hopital",
+      "text": "",
+      "images": ["images/scene-hopital.png"],
+      "answers": ["qu'est-ce qu'il dit ?"]
+    },
+    {
+      "id": "souvenir-septieme-compagnie",
+      "text": "",
+      "images": ["images/scene-septieme-compagnie.png"],
+      "answers": ["ecartez vous, on va maneuvré", "c'est du a l'ail ?"]
+    },
+    {
+      "id": "souvenir-fils-boutons",
+      "text": "",
+      "images": ["images/scene-fils-boutons.png"],
+      "presentation": "contain",
+      "answers": [
+        "le fil vert sur le bouton vert, le fil roug sur le bouton rouge",
+        "le fil rouge sur le bouton rouge, le fil vert sur le bouton vert",
+        "le fil rouge sur le bouton blanc, le fil vert sur le bouton bleu",
+        "le fil vert sur le bouton bleu, le fil rouge sur le bouton blanc"
+      ]
+    },
+    {
+      "id": "souvenir-escrime-priorite",
+      "text": "",
+      "images": ["images/escrime.jpg"],
+      "presentation": "contain",
+      "answers": ["priorité"]
+    },
+    {
+      "id": "souvenir-film-pere-fils",
+      "text": "",
+      "images": ["images/film-pere-fils-plan-1.png", "images/film-pere-fils-plan-2.png"],
+      "presentation": "filmstrip",
+      "answers": ["parole", "L’Arme fatale 3", "Arme fatale 3", "Lethal Weapon 3"]
+    },
+    {
+      "id": "souvenir-veille-depart",
+      "text": "Qu'est-ce que t'évoque cette photo ?",
+      "images": ["images/vue-pont-mirabeau.jpg"],
+      "answers": ["New York", "voyage à New York", "on allait à New York", "notre voyage à New York", "NYC"]
     }
   ]
 }

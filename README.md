@@ -22,6 +22,10 @@ docker compose -f infra/local/docker/docker-compose.yml up
 
 La même adresse est utilisée. Le port peut être changé avec `WEB_PORT=5174 docker compose -f infra/local/docker/docker-compose.yml up`.
 
+En développement local, un bandeau de débogage apparaît au-dessus du site. Il permet d'ouvrir directement l'accueil, chaque question ou la page des cadeaux ; le numéro choisi est enregistré comme la progression normale dans le navigateur. Ce bandeau n'est pas inclus dans le site construit pour GitHub Pages.
+
+Après avoir ajouté un nouveau fichier dans `web/public/images/` pendant que Docker tourne déjà, redémarrer le service web avec `docker compose -f infra/local/docker/docker-compose.yml restart web` pour que Vite serve le nouveau fichier.
+
 ## Préparer les questions à deux
 
 Éditer [`web/src/quiz/questions.json`](web/src/quiz/questions.json). Le tableau `questions` détermine l'ordre des pages ; ajouter, supprimer ou réordonner ses objets suffit à modifier le nombre d'étapes. Chaque objet contient :
@@ -36,11 +40,15 @@ La même adresse est utilisée. Le port peut être changé avec `WEB_PORT=5174 d
 ```
 
 - `id` : identifiant unique et stable pour la question.
-- `text` : texte affiché.
-- `images` : zéro, une ou plusieurs images. Copier les fichiers dans `web/public/images/` et indiquer des chemins relatifs comme `images/souvenir.jpg` ; ne pas commencer par `/` pour que les images fonctionnent aussi sur GitHub Pages.
+- `text` : texte affiché. Laisser une chaîne vide pour une énigme composée uniquement d'images.
+- `images` : zéro, une ou plusieurs images. Copier les fichiers dans `web/public/images/` et indiquer des chemins relatifs comme `images/souvenir.jpg` ; ne pas commencer par `/` pour que les images fonctionnent aussi sur GitHub Pages. Une URL `https://` fonctionne également pour une démonstration ; l'image dépend alors du site qui l'héberge.
+- `presentation` (facultatif) : `"filmstrip"` affiche plusieurs captures dans l'ordre, l'une sous l'autre, en masquant les bandes noires de captures de film.
+- `presentation: "contain"` affiche entièrement une image sans la recadrer ni l'agrandir au-delà de sa taille d'origine.
 - `answers` : une ou plusieurs formulations qui doivent être acceptées. Mettre la forme la plus naturelle en premier.
 
 Le contrôle des réponses ignore la casse, les accents et une partie des différences de ponctuation ou d'espacement. Il tolère aussi de petites erreurs de frappe selon la longueur de la réponse. Pour les citations ou références qui peuvent s'écrire de plusieurs façons, ajouter explicitement les variantes probables dans `answers` reste la méthode la plus fiable. Tester chaque réponse souhaitée et quelques réponses incorrectes avant de publier.
+
+Le parcours d'exemple commence par les 70 ans, poursuit avec plusieurs souvenirs de films, puis se termine par l'annonce du voyage à New York la veille du départ. Les questions peuvent être réécrites ou réordonnées avec ton frère. La dernière image est une vue depuis le pont Mirabeau stockée dans `web/public/images/` : photo de Daniel Vorndran (DXR), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Front_de_Seine_as_seen_from_Pont_Mirabeau,_April_2014.jpg), sous [licence CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) ; version réduite pour le site.
 
 Les questions et réponses sont livrées dans le JavaScript du site : quelqu'un qui inspecte les fichiers de la page peut les voir. Ce parcours est un jeu, pas un mécanisme de sécurité. Le contenu publié sur GitHub Pages est également accessible aux personnes qui possèdent le lien ; éviter les informations privées que vous ne voulez pas diffuser.
 
@@ -49,6 +57,8 @@ La progression et le choix final sont conservés dans le navigateur utilisé. Ch
 ## Suivre les tentatives
 
 À chaque clic sur « Vérifier ma réponse », le site envoie à la web app Apps Script configurée dans [`web/src/telemetry/recordAttempt.ts`](web/src/telemetry/recordAttempt.ts) : un identifiant de session conservé dans le navigateur, le numéro d'étape, l'ID de la question, la saisie et le résultat de la vérification. La réponse reste enregistrée telle qu'elle a été saisie. Une erreur réseau ne bloque pas la chasse ; l'envoi est au mieux et le navigateur ne peut pas confirmer l'écriture dans le Sheet.
+
+Le suivi est désactivé avec le serveur de développement (`npm run dev` et Docker Compose) ainsi que sur `localhost`, `127.0.0.1` et `::1`, même pour un aperçu du build. Il reste actif sur le site publié.
 
 Chaque clic sur un cadeau crée aussi une ligne : étape après la dernière question, ID `choix-cadeau`, intitulé du cadeau dans la réponse. La colonne « Acceptée » contient alors « Oui » pour rester compatible avec le script du Sheet. Si le choix change, la dernière ligne `choix-cadeau` de cette session indique le choix le plus récent.
 

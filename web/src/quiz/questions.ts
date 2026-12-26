@@ -4,6 +4,7 @@ export type Question = {
   id: string
   text: string
   images: string[]
+  presentation?: string
   answers: string[]
 }
 

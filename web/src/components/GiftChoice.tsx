@@ -5,7 +5,7 @@ import { recordGiftChoice } from '../telemetry/recordAttempt'
 
 type Gift = 'new-york' | 'bayonne-3d'
 type Props = { step: number }
-const choiceKey = 'anniversaire-papa-choice-v1'
+const choiceKey = 'anniversaire-papa-choice-v2'
 
 function readChoice(): Gift | null {
   try {

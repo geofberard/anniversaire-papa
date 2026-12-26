@@ -19,6 +19,14 @@ function sessionId(): string {
 
 /** Sends one attempt without making the treasure hunt depend on the network. */
 export async function recordAttempt(step: number, questionId: string, answer: string, accepted: boolean): Promise<void> {
+  const hostname = window.location.hostname
+  if (
+    !import.meta.env.PROD ||
+    hostname === 'localhost' ||
+    hostname === '127.0.0.1' ||
+    hostname === '::1'
+  ) return
+
   const body = new URLSearchParams({
     sessionId: sessionId(),
     step: String(step),

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import App from './App'
 import { questions } from './quiz/questions'
 
@@ -12,19 +12,41 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: /70 ans, Papa. Le plus beau reste à vivre/ })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Commencer la chasse' }))
     expect(screen.getByText(questions[0].text)).toBeInTheDocument()
-    expect(window.localStorage.getItem('anniversaire-papa-progress-v1')).toBe('0')
+    expect(window.localStorage.getItem('anniversaire-papa-progress-v8')).toBe('0')
   })
 
   it('should resume at a saved question', () => {
-    window.localStorage.setItem('anniversaire-papa-progress-v1', '0')
+    window.localStorage.setItem('anniversaire-papa-progress-v8', '0')
     render(<App />)
 
     expect(screen.getByText(questions[0].text)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Commencer la chasse' })).not.toBeInTheDocument()
   })
 
+  it('should navigate between questions in development and persist the selected step', () => {
+    render(<App />)
+
+    const navigation = screen.getByRole('navigation', { name: 'Navigation de débogage' })
+    fireEvent.click(within(navigation).getByRole('button', { name: 'Question 2' }))
+
+    expect(screen.getByRole('img', { name: 'Indice visuel 1 pour la question 2' })).toBeInTheDocument()
+    expect(window.localStorage.getItem('anniversaire-papa-progress-v8')).toBe('1')
+
+    fireEvent.click(within(navigation).getByRole('button', { name: 'Question 1' }))
+    expect(screen.getByText(questions[0].text)).toBeInTheDocument()
+    expect(window.localStorage.getItem('anniversaire-papa-progress-v8')).toBe('0')
+
+    fireEvent.click(within(navigation).getByRole('button', { name: 'Cadeaux' }))
+    expect(screen.getByRole('heading', { name: /La surprise, c’est toi qui choisis/ })).toBeInTheDocument()
+    expect(window.localStorage.getItem('anniversaire-papa-progress-v8')).toBe(String(questions.length))
+
+    fireEvent.click(within(navigation).getByRole('button', { name: 'Début' }))
+    expect(screen.getByRole('heading', { name: /70 ans, Papa. Le plus beau reste à vivre/ })).toBeInTheDocument()
+    expect(window.localStorage.getItem('anniversaire-papa-progress-v8')).toBe('-1')
+  })
+
   it('should reveal the gifts after the final question', () => {
-    window.localStorage.setItem('anniversaire-papa-progress-v1', String(questions.length - 1))
+    window.localStorage.setItem('anniversaire-papa-progress-v8', String(questions.length - 1))
     render(<App />)
 
     fireEvent.change(screen.getByRole('textbox', { name: 'Ta réponse' }), { target: { value: questions.at(-1)!.answers[0] } })
