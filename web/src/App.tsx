@@ -78,7 +78,7 @@ function App() {
                 70 ans, Papa. <span className="highlight">Le plus beau reste à vivre.</span>
               </Typography>
               <Typography variant="h6" color="text.secondary" sx={{ mt: 2, mb: 2.5, maxWidth: 540, lineHeight: 1.4, fontWeight: 400 }}>
-                Pour ton anniversaire, on t’a préparé quelques souvenirs à retrouver, des indices à déchiffrer… et une belle surprise au bout du chemin.
+                Pour ton anniversaire, on t’a préparé quelques souvenirs à retrouver, des énigmes à déchiffrer… et une belle surprise au bout du chemin.
               </Typography>
               <Button variant="contained" size="large" endIcon={<ArrowForwardRounded />} onClick={() => goTo(0)}>
                 Commencer la chasse

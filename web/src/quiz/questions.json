@@ -23,7 +23,7 @@
       "text": "Mais qui a fabriqué ça ? 🤔",
       "images": ["images/creations-impression-3d.jpg"],
       "presentation": "contain",
-      "answers": ["moi", "papa", "jp"]
+      "answers": ["moi", "papa", "jp", "Jean-Paul"]
     },
     {
       "id": "souvenir-touche-pas",
@@ -31,6 +31,20 @@
       "images": ["images/scene-touche-pas.jpg"],
       "presentation": "contain",
       "answers": ["touche pas a ça petit con", "ça, c'était touche pas a ça petit con"]
+    },
+    {
+      "id": "souvenir-new-york-famille",
+      "text": "Mais c'était où ça ? ✈️",
+      "images": ["images/souvenir-new-york-famille.jpg"],
+      "presentation": "contain",
+      "answers": ["NewYork", "New York", "Central Park"]
+    },
+    {
+      "id": "souvenir-times-square",
+      "text": "Et ça c'était quoi ?",
+      "images": ["images/times-square.jpg"],
+      "presentation": "contain",
+      "answers": ["Times Square", "Time Square", "Times Square à New York"]
     },
     {
       "id": "souvenir-escrime",
@@ -45,6 +59,13 @@
       "images": ["images/mont-saint-michel.jpg"],
       "presentation": "contain",
       "answers": ["Le Mont-Saint-Michel", "Mont Saint Michel"]
+    },
+    {
+      "id": "souvenir-rome-chateau-saint-ange",
+      "text": "Mais c'était où ça ? ✈️",
+      "images": ["images/souvenir-rome-chateau-saint-ange.jpg"],
+      "presentation": "contain",
+      "answers": ["Rome"]
     },
     {
       "id": "souvenir-film-pere-fils",
@@ -67,11 +88,25 @@
       "answers": ["qu'est-ce qu'il dit ?", "Si je connaissais le con qui a fait sauter le pont"]
     },
     {
+      "id": "souvenir-dubai-bateau",
+      "text": "Mais c'était où ça ? ✈️",
+      "images": ["images/souvenir-dubai-bateau.jpg"],
+      "presentation": "contain",
+      "answers": ["Dubai"]
+    },
+    {
       "id": "souvenir-lampe-camping",
       "text": "Qu'est-ce que ça t'évoque ?",
       "images": ["images/lampe-camping-lasso.jpg"],
       "presentation": "contain",
       "answers": ["Mc Gyver de la caravane"]
+    },
+    {
+      "id": "souvenir-fish-and-chips",
+      "text": "",
+      "images": ["images/fish-and-chips.jpg"],
+      "presentation": "contain",
+      "answers": ["fish and chips", "fish & chips", "fish n chips", "fish 'n' chips"]
     },
     {
       "id": "souvenir-fils-boutons",
@@ -86,17 +121,10 @@
       ]
     },
     {
-      "id": "souvenir-fish-and-chips",
-      "text": "",
-      "images": ["images/fish-and-chips.jpg"],
-      "presentation": "contain",
-      "answers": ["fish and chips", "fish & chips", "fish n chips", "fish 'n' chips"]
-    },
-    {
       "id": "souvenir-veille-depart",
       "text": "Qu'est-ce que t'évoque cette photo ?",
       "images": ["images/vue-pont-mirabeau-statue.jpg"],
-      "answers": ["New York", "voyage à New York", "on allait à New York", "notre voyage à New York", "NYC"]
+      "answers": ["New York", "voyage à New York", "on allait à New York", "notre voyage à New York", "NYC", "La veille du départ"]
     }
   ],
   "_notes": [
