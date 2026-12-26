@@ -1,0 +1,21 @@
+:root { color-scheme: dark; }
+body { margin: 0; min-width: 320px; }
+.site-shell { min-height: 100vh; overflow: hidden; background: radial-gradient(circle at 85% 13%, rgba(107, 177, 174, .18), transparent 32%), radial-gradient(circle at 4% 55%, rgba(242, 173, 120, .10), transparent 35%), #111d2b; }
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px; color: #1b2634; background: #ffd594; font-size: 24px; }
+.intro-panel { min-height: 65vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; position: relative; padding-top: 40px; }
+.highlight { color: #ffd594; }
+.orbit { position: absolute; border: 1px solid rgba(255, 213, 148, .14); border-radius: 50%; pointer-events: none; z-index: -1; }
+.orbit-one { width: 460px; height: 460px; right: -120px; top: 4%; }
+.orbit-two { width: 310px; height: 310px; right: -45px; top: 17%; }
+.question-card { background: linear-gradient(145deg, #213848, #192b3a) !important; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 25px 70px rgba(0,0,0,.2) !important; }
+.question-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.question-images img { display: block; width: 100%; max-height: 360px; object-fit: cover; border-radius: 13px; border: 1px solid rgba(255,255,255,.14); }
+.gift-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.gift-card { min-height: 325px; border: 1px solid rgba(255,255,255,.13); background: linear-gradient(155deg, #263b4a, #1a2e3d) !important; transition: transform .2s ease, border-color .2s ease; }
+.gift-card:hover { transform: translateY(-4px); }
+.gift-card.gift-selected { border-color: #ffd594; }
+.gift-bayonne { background: linear-gradient(155deg, #2d3d47, #1b2b39) !important; }
+.gift-icon { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 16px; background: rgba(255, 213, 148, .13); color: #ffd594; }
+.choice-confirmation { margin-top: 24px; padding: 18px 22px; background: rgba(183,238,224,.08); border: 1px solid rgba(183,238,224,.26); border-radius: 15px; }
+@media (max-width: 650px) { .gift-grid { grid-template-columns: 1fr; } .site-header .MuiChip-root { display: none; } .orbit-one { right: -280px; } .orbit-two { right: -180px; } }

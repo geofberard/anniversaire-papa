@@ -1,0 +1,16 @@
+{
+  "questions": [
+    {
+      "id": "exemple-capitale",
+      "text": "Quelle est la capitale de la France ?",
+      "images": [],
+      "answers": ["Paris"]
+    },
+    {
+      "id": "exemple-calcul",
+      "text": "Combien font deux plus deux ?",
+      "images": [],
+      "answers": ["quatre", "4"]
+    }
+  ]
+}
