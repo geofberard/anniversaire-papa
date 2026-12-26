@@ -60,7 +60,7 @@ function App() {
       <CssBaseline />
       <Box className="site-shell">
         {import.meta.env.DEV && <DebugNavigation currentStep={step} onNavigate={goTo} />}
-        <Container maxWidth="md" sx={{ position: 'relative', zIndex: 1, py: { xs: 3, sm: 5 } }}>
+        <Container maxWidth="md" className="page-container" sx={{ position: 'relative', zIndex: 1 }}>
           <Box component="header" className="site-header">
             <Stack direction="row" alignItems="center" spacing={1.5}>
               <Box className="brand-mark" aria-hidden="true">✦</Box>
@@ -73,24 +73,24 @@ function App() {
             <Box component="main" className="intro-panel">
               <Box className="orbit orbit-one" aria-hidden="true" />
               <Box className="orbit orbit-two" aria-hidden="true" />
-              <Chip icon={<AutoAwesomeRounded />} label="70 ans, une nouvelle aventure" color="primary" variant="outlined" sx={{ mb: 3 }} />
-              <Typography component="h1" variant="h1" sx={{ fontSize: { xs: '3.2rem', sm: '5.1rem' }, lineHeight: 1.04, maxWidth: 690 }}>
+              <Chip icon={<AutoAwesomeRounded />} label="70 ans, une nouvelle aventure" color="primary" variant="outlined" sx={{ mb: 1.5 }} />
+              <Typography component="h1" variant="h1" sx={{ fontSize: { xs: '2.8rem', sm: '4.2rem' }, lineHeight: 1.04, maxWidth: 690 }}>
                 70 ans, Papa. <span className="highlight">Le plus beau reste à vivre.</span>
               </Typography>
-              <Typography variant="h6" color="text.secondary" sx={{ mt: 3, mb: 4, maxWidth: 540, lineHeight: 1.6, fontWeight: 400 }}>
+              <Typography variant="h6" color="text.secondary" sx={{ mt: 2, mb: 2.5, maxWidth: 540, lineHeight: 1.4, fontWeight: 400 }}>
                 Pour ton anniversaire, on t’a préparé quelques souvenirs à retrouver, des indices à déchiffrer… et une belle surprise au bout du chemin.
               </Typography>
               <Button variant="contained" size="large" endIcon={<ArrowForwardRounded />} onClick={() => goTo(0)}>
                 Commencer la chasse
               </Button>
-              <Typography color="text.secondary" sx={{ mt: 2, fontSize: 13 }}>
+              <Typography color="text.secondary" sx={{ mt: 1.5, fontSize: 13 }}>
                 {questions.length} {questions.length === 1 ? 'énigme' : 'énigmes'} avant la révélation
               </Typography>
             </Box>
           )}
 
           {step >= 0 && step < questions.length && (
-            <Box component="main" sx={{ mt: { xs: 6, sm: 9 } }}>
+            <Box component="main" className="question-main">
               <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.5 }}>
                 <Typography color="secondary.main" fontWeight={800} letterSpacing=".12em" fontSize={12}>LE PARCOURS</Typography>
                 <Typography color="text.secondary" fontSize={13}>Étape {step + 1} / {questions.length}</Typography>
@@ -101,15 +101,15 @@ function App() {
           )}
 
           {step === questions.length && (
-            <Box component="main" sx={{ mt: { xs: 6, sm: 9 } }}>
+            <Box component="main" className="gift-main">
               <GiftChoice step={questions.length + 1} />
-              <Button variant="text" color="inherit" startIcon={<RestartAltRounded />} onClick={() => goTo(-1)} sx={{ mt: 5, opacity: .7 }}>
+              <Button className="restart-button" variant="text" color="inherit" startIcon={<RestartAltRounded />} onClick={() => goTo(-1)} sx={{ mt: 2, opacity: .7 }}>
                 Recommencer l'aventure
               </Button>
             </Box>
           )}
 
-          <Typography component="footer" color="text.secondary" align="center" sx={{ mt: { xs: 10, sm: 14 }, pb: 2, fontSize: 12, opacity: .7 }}>
+          <Typography component="footer" className="site-footer" color="text.secondary" align="center" sx={{ fontSize: 12, opacity: .7 }}>
             Fait avec amour pour ton anniversaire ✦
           </Typography>
         </Container>

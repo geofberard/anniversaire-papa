@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 630" role="img" aria-labelledby="title description">
+  <title id="title">Les neuf cases centrales d'un sudoku</title>
+  <desc id="description">Une grille de sudoku vide. La case centrale de chacun des neuf carrés de trois sur trois est surlignée avec un point d'interrogation.</desc>
+  <rect width="630" height="630" rx="24" fill="#1d3040"/>
+  <g fill="#ffd594">
+    <rect x="109" y="109" width="52" height="52" rx="10"/>
+    <rect x="289" y="109" width="52" height="52" rx="10"/>
+    <rect x="469" y="109" width="52" height="52" rx="10"/>
+    <rect x="109" y="289" width="52" height="52" rx="10"/>
+    <rect x="289" y="289" width="52" height="52" rx="10"/>
+    <rect x="469" y="289" width="52" height="52" rx="10"/>
+    <rect x="109" y="469" width="52" height="52" rx="10"/>
+    <rect x="289" y="469" width="52" height="52" rx="10"/>
+    <rect x="469" y="469" width="52" height="52" rx="10"/>
+  </g>
+  <g stroke="#8195a3" stroke-width="2">
+    <path d="M105 45V585 M165 45V585 M285 45V585 M345 45V585 M465 45V585 M525 45V585"/>
+    <path d="M45 105H585 M45 165H585 M45 285H585 M45 345H585 M45 465H585 M45 525H585"/>
+  </g>
+  <g stroke="#d7e5df" stroke-width="5">
+    <path d="M45 45V585 M225 45V585 M405 45V585 M585 45V585"/>
+    <path d="M45 45H585 M45 225H585 M45 405H585 M45 585H585"/>
+  </g>
+  <g fill="#1b2634" font-family="Arial, sans-serif" font-size="36" font-weight="bold" text-anchor="middle" dominant-baseline="central">
+    <text x="135" y="135">?</text><text x="315" y="135">?</text><text x="495" y="135">?</text>
+    <text x="135" y="315">?</text><text x="315" y="315">?</text><text x="495" y="315">?</text>
+    <text x="135" y="495">?</text><text x="315" y="495">?</text><text x="495" y="495">?</text>
+  </g>
+</svg>

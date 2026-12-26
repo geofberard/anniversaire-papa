@@ -14,7 +14,7 @@ describe('isAcceptedAnswer', () => {
 
   it('should accept a small typo and transposition', () => {
     expect(isAcceptedAnswer('Parsi', ['Paris'])).toBe(true)
-    expect(isAcceptedAnswer('Le gran buffet de Bayonne', ['Le grand buffet de Bayonne'])).toBe(true)
+    expect(isAcceptedAnswer('Les grand buffet de Narbonne', ['Les Grands Buffets de Narbonne'])).toBe(true)
   })
 
   it('should reject a different answer even if it is short', () => {
@@ -23,7 +23,7 @@ describe('isAcceptedAnswer', () => {
   })
 
   it('should reject a distant answer and an empty answer', () => {
-    expect(isAcceptedAnswer('un autre endroit', ['Le grand buffet de Bayonne'])).toBe(false)
+    expect(isAcceptedAnswer('un autre endroit', ['Les Grands Buffets de Narbonne'])).toBe(false)
     expect(isAcceptedAnswer('   ', ['Paris'])).toBe(false)
   })
 })

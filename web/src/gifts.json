@@ -1,0 +1,22 @@
+{
+  "gifts": [
+    {
+      "id": "new-york",
+      "title": "Retour à Times Square",
+      "description": "Retrouver les lumières de Times Square qui t’avaient tant émerveillé, et vivre un nouveau voyage à New York.",
+      "icons": ["flight"],
+      "buttonLabel": "Je choisis New York",
+      "selectedButtonLabel": "Mon choix : New York",
+      "trackingLabel": "Retour à Times Square — New York"
+    },
+    {
+      "id": "narbonne-3d",
+      "title": "Gastronomie & création",
+      "description": "Un repas aux Grands Buffets de Narbonne et une meilleure imprimante 3D pour donner vie à toutes tes idées.",
+      "icons": ["restaurant", "creation3d"],
+      "buttonLabel": "Je choisis Narbonne & l'imprimante 3D",
+      "selectedButtonLabel": "Mon choix : Narbonne & 3D",
+      "trackingLabel": "Les Grands Buffets de Narbonne et imprimante 3D"
+    }
+  ]
+}

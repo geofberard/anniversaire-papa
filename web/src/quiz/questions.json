@@ -1,22 +1,77 @@
 {
   "questions": [
     {
+      "id": "murdoku",
+      "text": "Pour commencer, qui est le meurtrier du manoir glamour ?",
+      "images": [],
+      "answers": ["Emmett"]
+    },
+    {
       "id": "anniversaire-70-ans",
       "text": "Quel âge fête-t-on aujourd’hui ?",
       "images": [],
       "answers": ["70", "70 ans", "soixante-dix", "soixante-dix ans"]
     },
     {
-      "id": "souvenir-scene-hopital",
-      "text": "",
-      "images": ["images/scene-hopital.png"],
-      "answers": ["qu'est-ce qu'il dit ?"]
-    },
-    {
       "id": "souvenir-septieme-compagnie",
       "text": "",
       "images": ["images/scene-septieme-compagnie.png"],
-      "answers": ["ecartez vous, on va maneuvré", "c'est du a l'ail ?"]
+      "answers": ["écartez-vous, on va manoeuvré", "C'est du a l'ail ?", "Vous avez du à l'ail ?"]
+    },
+    {
+      "id": "souvenir-creations-impression-3d",
+      "text": "Mais qui a fabriqué ça ? 🤔",
+      "images": ["images/creations-impression-3d.jpg"],
+      "presentation": "contain",
+      "answers": ["moi", "papa", "jp"]
+    },
+    {
+      "id": "souvenir-touche-pas",
+      "text": "",
+      "images": ["images/scene-touche-pas.jpg"],
+      "presentation": "contain",
+      "answers": ["touche pas a ça petit con", "ça, c'était touche pas a ça petit con"]
+    },
+    {
+      "id": "souvenir-escrime",
+      "text": "",
+      "images": ["images/escrime.jpg"],
+      "presentation": "contain",
+      "answers": ["priorité"]
+    },
+    {
+      "id": "souvenir-mont-saint-michel",
+      "text": "Quel est ce lieu ?",
+      "images": ["images/mont-saint-michel.jpg"],
+      "presentation": "contain",
+      "answers": ["Le Mont-Saint-Michel", "Mont Saint Michel"]
+    },
+    {
+      "id": "souvenir-film-pere-fils",
+      "text": "",
+      "images": ["images/film-pere-fils-plan-1.png", "images/film-pere-fils-plan-2.png"],
+      "presentation": "filmstrip",
+      "answers": ["parole", "L’Arme fatale 3", "Arme fatale 3"]
+    },
+    {
+      "id": "souvenir-honfleur",
+      "text": "Quelle est cette ville ?",
+      "images": ["images/honfleur.jpg"],
+      "presentation": "contain",
+      "answers": ["Honfleur", "Le Vieux Bassin d'Honfleur"]
+    },
+    {
+      "id": "souvenir-scene-hopital",
+      "text": "",
+      "images": ["images/scene-hopital.png"],
+      "answers": ["qu'est-ce qu'il dit ?", "Si je connaissais le con qui a fait sauter le pont"]
+    },
+    {
+      "id": "souvenir-lampe-camping",
+      "text": "Qu'est-ce que ça t'évoque ?",
+      "images": ["images/lampe-camping-lasso.jpg"],
+      "presentation": "contain",
+      "answers": ["Mc Gyver de la caravane"]
     },
     {
       "id": "souvenir-fils-boutons",
@@ -31,24 +86,21 @@
       ]
     },
     {
-      "id": "souvenir-escrime-priorite",
+      "id": "souvenir-fish-and-chips",
       "text": "",
-      "images": ["images/escrime.jpg"],
+      "images": ["images/fish-and-chips.jpg"],
       "presentation": "contain",
-      "answers": ["priorité"]
-    },
-    {
-      "id": "souvenir-film-pere-fils",
-      "text": "",
-      "images": ["images/film-pere-fils-plan-1.png", "images/film-pere-fils-plan-2.png"],
-      "presentation": "filmstrip",
-      "answers": ["parole", "L’Arme fatale 3", "Arme fatale 3", "Lethal Weapon 3"]
+      "answers": ["fish and chips", "fish & chips", "fish n chips", "fish 'n' chips"]
     },
     {
       "id": "souvenir-veille-depart",
       "text": "Qu'est-ce que t'évoque cette photo ?",
-      "images": ["images/vue-pont-mirabeau.jpg"],
+      "images": ["images/vue-pont-mirabeau-statue.jpg"],
       "answers": ["New York", "voyage à New York", "on allait à New York", "notre voyage à New York", "NYC"]
     }
+  ],
+  "_notes": [
+    "Touche pas a ca petit con",
+    "Matelas dans le chateau en allemagne"
   ]
 }

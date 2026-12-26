@@ -27,13 +27,14 @@ describe('App', () => {
     render(<App />)
 
     const navigation = screen.getByRole('navigation', { name: 'Navigation de débogage' })
-    fireEvent.click(within(navigation).getByRole('button', { name: 'Question 2' }))
+    fireEvent.click(within(navigation).getByRole('button', { name: 'Question 3' }))
 
-    expect(screen.getByRole('img', { name: 'Indice visuel 1 pour la question 2' })).toBeInTheDocument()
-    expect(window.localStorage.getItem('anniversaire-papa-progress-v8')).toBe('1')
+    expect(screen.getByRole('img', { name: 'Indice visuel 1 pour la question 3' })).toBeInTheDocument()
+    expect(window.localStorage.getItem('anniversaire-papa-progress-v8')).toBe('2')
 
     fireEvent.click(within(navigation).getByRole('button', { name: 'Question 1' }))
     expect(screen.getByText(questions[0].text)).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Indice visuel 1 pour la question 1' })).toHaveAttribute('src', '/images/sudoku-neuf-centres.svg')
     expect(window.localStorage.getItem('anniversaire-papa-progress-v8')).toBe('0')
 
     fireEvent.click(within(navigation).getByRole('button', { name: 'Cadeaux' }))

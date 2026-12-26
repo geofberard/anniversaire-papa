@@ -29,28 +29,28 @@ export function QuestionStage({ question, number, onComplete }: Props) {
   }
 
   return (
-    <Card elevation={0} className="question-card" sx={{ mt: 4 }}>
-      <CardContent sx={{ p: { xs: 3, sm: 5 }, '&:last-child': { pb: { xs: 3, sm: 5 } } }}>
+    <Card elevation={0} className={`question-card${question.text ? ' question-card-with-text' : ''}${question.text && question.images.length ? ' question-card-split' : ''}`}>
+      <CardContent sx={{ p: { xs: 2.5, sm: 3 }, '&:last-child': { pb: { xs: 2.5, sm: 3 } } }}>
         {question.text && (
-          <>
-            <Typography color="secondary.main" fontWeight={800} letterSpacing=".15em" fontSize={12} sx={{ mb: 2 }}>
+          <Box className="question-prompt">
+            <Typography color="secondary.main" fontWeight={800} letterSpacing=".15em" fontSize={12} sx={{ mb: 1 }}>
               Enigme Nº {String(number).padStart(2, '0')}
             </Typography>
-            <Typography component="h1" variant="h3" sx={{ fontSize: { xs: '2rem', sm: '2.7rem' }, lineHeight: 1.2, whiteSpace: 'pre-line', mb: question.images.length ? 4 : 5 }}>
+            <Typography component="h1" variant="h3" sx={{ fontSize: { xs: '1.8rem', sm: '2.2rem' }, lineHeight: 1.16, whiteSpace: 'pre-line', mb: question.images.length ? 2 : 3 }}>
               {question.text}
             </Typography>
-          </>
+          </Box>
         )}
         {question.images.length > 0 && (
-          <Box className={`question-images${question.presentation ? ` question-images-${question.presentation}` : ''}`} sx={{ mb: 4 }}>
+          <Box className={`question-images${question.presentation ? ` question-images-${question.presentation}` : ''}`} sx={{ mb: 2 }}>
             {question.images.map((image, index) => (
               <Box component="img" src={image.startsWith('https://') ? image : `${import.meta.env.BASE_URL}${image.replace(/^\//, '')}`} alt={`Indice visuel ${index + 1} pour la question ${number}`} key={`${image}-${index}`} />
             ))}
           </Box>
         )}
         {!correct ? (
-          <Box component="form" onSubmit={submit} noValidate>
-            <Stack spacing={2}>
+          <Box component="form" className="question-answer" onSubmit={submit} noValidate>
+            <Stack spacing={1.5}>
               <TextField
                 label="Ta réponse"
                 value={answer}
@@ -69,8 +69,8 @@ export function QuestionStage({ question, number, onComplete }: Props) {
             </Stack>
           </Box>
         ) : (
-          <Stack spacing={2} alignItems="flex-start">
-            <Alert severity="success" icon={<CheckCircleRounded />}>Bien joué ! L’indice suivant t’attend.</Alert>
+          <Stack className="question-answer" spacing={2} alignItems="flex-start">
+            <Alert severity="success" icon={<CheckCircleRounded />}>Bien joué ! La question suivante t’attend.</Alert>
             <Button variant="contained" endIcon={<ArrowForwardRounded />} onClick={onComplete}>
               Continuer
             </Button>

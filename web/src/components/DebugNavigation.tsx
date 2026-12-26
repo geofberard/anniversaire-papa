@@ -14,9 +14,11 @@ export function DebugNavigation({ currentStep, onNavigate }: Props) {
   ]
 
   return (
-    <Box sx={{ px: 2, pt: 2 }}>
+    <Box className="debug-navigation">
+      <Box component="button" type="button" className="debug-reveal" aria-label="Afficher la navigation de débogage" />
       <Paper
         component="nav"
+        className="debug-panel"
         aria-label="Navigation de débogage"
         elevation={8}
         sx={{

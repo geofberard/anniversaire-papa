@@ -11,7 +11,7 @@ describe('GiftChoice', () => {
     render(<GiftChoice step={3} />)
 
     expect(screen.getByRole('heading', { name: /Retour à Times Square/ })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: /Bayonne & création/ })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Narbonne & création/ })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Je choisis New York' }))
     expect(screen.getByRole('button', { name: 'Mon choix : New York' })).toHaveAttribute('aria-pressed', 'true')
     expect(window.localStorage.getItem('anniversaire-papa-choice-v2')).toBe('new-york')
@@ -20,13 +20,20 @@ describe('GiftChoice', () => {
       step: '3', questionId: 'choix-cadeau', answer: 'Retour à Times Square — New York', accepted: 'true',
     })
 
-    fireEvent.click(screen.getByRole('button', { name: 'Je choisis Bayonne & 3D' }))
-    expect(screen.getByRole('button', { name: 'Mon choix : Bayonne & 3D' })).toHaveAttribute('aria-pressed', 'true')
-    expect(window.localStorage.getItem('anniversaire-papa-choice-v2')).toBe('bayonne-3d')
+    fireEvent.click(screen.getByRole('button', { name: 'Je choisis Narbonne & 3D' }))
+    expect(screen.getByRole('button', { name: 'Mon choix : Narbonne & 3D' })).toHaveAttribute('aria-pressed', 'true')
+    expect(window.localStorage.getItem('anniversaire-papa-choice-v2')).toBe('narbonne-3d')
     const second = vi.mocked(fetch).mock.calls[1][1]?.body as URLSearchParams
     expect(Object.fromEntries(second)).toMatchObject({
-      step: '3', questionId: 'choix-cadeau', answer: 'Grand Buffet de Bayonne et imprimante 3D', accepted: 'true',
+      step: '3', questionId: 'choix-cadeau', answer: 'Les Grands Buffets de Narbonne et imprimante 3D', accepted: 'true',
     })
     expect(second.get('sessionId')).toBe(first.get('sessionId'))
+  })
+
+  it('keeps an existing selection made before the city correction', () => {
+    window.localStorage.setItem('anniversaire-papa-choice-v2', 'bayonne-3d')
+    render(<GiftChoice step={3} />)
+
+    expect(screen.getByRole('button', { name: 'Mon choix : Narbonne & 3D' })).toHaveAttribute('aria-pressed', 'true')
   })
 })

@@ -17,6 +17,16 @@ describe('questions configuration', () => {
     }
   })
 
+  it('starts with the nine central sudoku cells', () => {
+    expect(questions[0]).toMatchObject({
+      id: 'sudoku-neuf-centres',
+      images: ['images/sudoku-neuf-centres.svg'],
+      presentation: 'contain',
+    })
+    expect(questions[0].answers).toHaveLength(1)
+    expect(questions[0].answers[0]).toMatch(/^[1-9]{9}$/)
+  })
+
   it('should accept the dialogue clue or the film title for the silent sequence', () => {
     const filmQuestion = questions.find((question) => question.id === 'souvenir-film-pere-fils')
 
@@ -30,11 +40,37 @@ describe('questions configuration', () => {
     const hospitalIndex = questions.findIndex((question) => question.id === 'souvenir-scene-hopital')
     const hospitalQuestion = questions[hospitalIndex]
 
-    expect(hospitalIndex).toBe(1)
-    expect(questions[hospitalIndex + 1].id).toBe('souvenir-septieme-compagnie')
+    expect(hospitalIndex).toBe(2)
+    expect(questions.slice(hospitalIndex + 1, hospitalIndex + 5).map((question) => question.id)).toEqual([
+      'souvenir-mont-saint-michel',
+      'souvenir-honfleur',
+      'souvenir-lampe-camping',
+      'souvenir-septieme-compagnie',
+    ])
     expect(hospitalQuestion.text).toBe('')
     expect(hospitalQuestion.images).toEqual(['images/scene-hopital.png'])
     expect(isAcceptedAnswer('Qu est ce qu il dit', hospitalQuestion.answers)).toBe(true)
+  })
+
+  it('should recognize the two Normandy places from their photos', () => {
+    const mont = questions.find((question) => question.id === 'souvenir-mont-saint-michel')!
+    const honfleur = questions.find((question) => question.id === 'souvenir-honfleur')!
+
+    expect(mont.images).toEqual(['images/mont-saint-michel.jpg'])
+    expect(honfleur.images).toEqual(['images/honfleur.jpg'])
+    expect(mont.presentation).toBe('contain')
+    expect(honfleur.presentation).toBe('contain')
+    expect(isAcceptedAnswer('Mont Saint Michel', mont.answers)).toBe(true)
+    expect(isAcceptedAnswer('Honfleur', honfleur.answers)).toBe(true)
+  })
+
+  it('should show the camping memory and accept its answer', () => {
+    const camping = questions.find((question) => question.id === 'souvenir-lampe-camping')!
+
+    expect(camping.text).toBe("Qu'est-ce que ça t'évoque ?")
+    expect(camping.images).toEqual(['images/lampe-camping-lasso.jpg'])
+    expect(camping.presentation).toBe('contain')
+    expect(isAcceptedAnswer('Mc Gyver de la caravane', camping.answers)).toBe(true)
   })
 
   it('should accept both lines for the additional image', () => {
@@ -45,6 +81,40 @@ describe('questions configuration', () => {
     expect(isAcceptedAnswer('Écartez-vous, on va manœuvrer', sceneQuestion!.answers)).toBe(true)
     expect(isAcceptedAnswer("C'est dû à l'ail ?", sceneQuestion!.answers)).toBe(true)
     expect(questions.at(-2)?.id).toBe('souvenir-film-pere-fils')
+  })
+
+  it('should show the restored film still without text and accept both quotations', () => {
+    const scene = questions.find((question) => question.id === 'souvenir-touche-pas')!
+    const previousIndex = questions.findIndex((question) => question.id === 'souvenir-septieme-compagnie')
+
+    expect(questions[previousIndex + 1].id).toBe(scene.id)
+    expect(scene.text).toBe('')
+    expect(scene.images).toEqual(['images/scene-touche-pas.jpg'])
+    expect(scene.presentation).toBe('contain')
+    expect(isAcceptedAnswer('touche pas a ça petit con', scene.answers)).toBe(true)
+    expect(isAcceptedAnswer("ça, c'était touche pas a ça petit con", scene.answers)).toBe(true)
+  })
+
+  it('should accept common fish and chips spellings', () => {
+    const fish = questions.find((question) => question.id === 'souvenir-fish-and-chips')!
+
+    expect(fish.text).toBe('')
+    expect(fish.images).toEqual(['images/fish-and-chips.jpg'])
+    for (const answer of ['fish and chips', 'fish & chips', 'fish n chips', "fish 'n' chips"]) {
+      expect(isAcceptedAnswer(answer, fish.answers)).toBe(true)
+    }
+  })
+
+  it('should accept all three names for the maker of the printed objects', () => {
+    const creation = questions.find((question) => question.id === 'souvenir-creations-impression-3d')!
+
+    expect(creation.text).toBe('Qui a fabriqué ça ?')
+    expect(creation.images).toEqual(['images/creations-impression-3d.jpg'])
+    expect(creation.presentation).toBe('contain')
+    for (const answer of ['moi', 'papa', 'jp']) {
+      expect(isAcceptedAnswer(answer, creation.answers)).toBe(true)
+    }
+    expect(questions.at(-2)?.id).toBe(creation.id)
   })
 
   it('should accept the four wire and button formulations', () => {
